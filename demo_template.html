@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Disk Detective: recorded runs</title>
+<style>
+:root{--ink:#12232b;--mut:#5b6f78;--line:#d5dfe3;--keep:#9fcfd3;--read:#e8702a;--bg:#f6f9fa}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:1080px;margin:auto;padding:28px 20px 60px}h1{font-size:28px;margin:0 0 4px}p{margin:6px 0 16px;color:var(--mut);max-width:70ch}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0}select,button{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;color:inherit}
+button{background:var(--ink);color:#fff;border-color:var(--ink);cursor:pointer}:focus-visible{outline:3px solid var(--read);outline-offset:2px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}@media(max-width:820px){.cols{grid-template-columns:1fr}}
+section{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px}h2{font-size:17px;margin:0}small{color:var(--mut)}
+.step{margin:10px 0;font-size:13px}.track{display:flex;height:16px;border-radius:3px;overflow:hidden;background:#edf2f4;margin:3px 0}.keep{background:var(--keep)}.read{background:var(--read)}
+code{font:12px/1.4 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}.ans{margin-top:12px;padding:10px;border-left:4px solid var(--keep);background:var(--bg);font-size:14px;overflow-wrap:anywhere}.ans.bad{border-color:var(--read)}
+.key span{display:inline-block;width:12px;height:12px;border-radius:2px;margin:0 5px 0 12px;vertical-align:-1px}
+</style><main><h1>Disk Detective</h1>
+<p>A small local model looks for what is filling a disk. Pick a question and watch three versions of the agent answer it. These are recorded runs. The disk and its file names are made up.</p>
+<div class="bar"><label>Question <select id="q"></select></label><button id="go">Replay</button><label>Speed <select id="sp"><option value="8">8x</option><option value="1">recorded speed</option><option value="30">30x</option></select></label></div>
+<div class="key"><small>Each bar is what the model was sent in one call.<span class="keep"></span>already in memory<span class="read"></span>read again</small></div>
+<div class="cols" id="cols" style="margin-top:14px"></div></main>
+<script>
+const DATA=/*DATA*/,LABEL={v1:"v1: a clock in the prompt",v2:"v2: no clock",v3:"v3: tools that add up"};
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};let timers=[];
+const qs=[...new Set(DATA.map(r=>r.question))];qs.forEach(q=>{const o=el("option","",DATA.find(r=>r.question===q).text);o.value=q;$("q").append(o)});
+function show(play){timers.forEach(clearTimeout);timers=[];$("cols").replaceChildren();const rs=DATA.filter(r=>r.question===$("q").value),max=Math.max(...rs.flatMap(r=>r.log.map(s=>s.input||0)));
+for(const r of rs){const s=el("section");s.append(el("h2","",LABEL[r.version]),el("small","",`${r.seconds} s, ${r.model_calls} model calls, ${(r.input-r.cached).toLocaleString("en")} tokens read`));$("cols").append(s);
+const put=(n,t)=>play?timers.push(setTimeout(()=>s.append(n),t*1000/+$("sp").value)):s.append(n);
+r.log.forEach(x=>{const d=el("div","step");if(x.kind==="tool"){d.append(el("code","",`${x.name} ${x.args}`))}else if(x.input){const tr=el("div","track"),a=el("div","keep"),b=el("div","read");a.style.width=100*x.cached/max+"%";b.style.width=100*(x.input-x.cached)/max+"%";tr.append(a,b);d.append(tr,el("small","",`${x.input-x.cached} read, ${x.cached} kept, ${x.secs} s`))}else d.append(el("small","","error: "+x.error));put(d,x.t+(x.secs||0))});
+put(el("div","ans"+(r.correct?"":" bad"),(r.correct?"Right: ":"Wrong: ")+(r.answer||"no answer")),r.seconds)}}
+$("go").onclick=()=>show(true);$("q").onchange=()=>show(false);show(false);
+</script></html>
