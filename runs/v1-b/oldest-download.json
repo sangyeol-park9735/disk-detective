@@ -1,0 +1,83 @@
+{
+ "question": "oldest-download",
+ "version": "v1",
+ "run": "v1-b",
+ "trace_id": "39b72ed4a50443e0af60562a51ab86f6",
+ "correct": false,
+ "stop": "answered",
+ "answer": "The oldest file in Downloads is `clip_04.mp4`, dated 2025-07-07.",
+ "seconds": 549.9,
+ "model_calls": 3,
+ "tool_calls": 2,
+ "input": 2052,
+ "cached": 690,
+ "output": 92,
+ "read_s": 146.1,
+ "write_s": 403.6,
+ "log": [
+  {
+   "kind": "chat",
+   "t": 0.0,
+   "secs": 170.04,
+   "input": 436,
+   "cached": 230,
+   "output": 31,
+   "read_s": 42.64,
+   "write_s": 127.33,
+   "text": "",
+   "calls": [
+    {
+     "name": "list_dir",
+     "arguments": "{\"path\":\"/home/mina/Downloads\"}"
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "t": 170.04,
+   "name": "list_dir",
+   "args": "{\"path\":\"/home/mina/Downloads\"}",
+   "chars": 302,
+   "error": null,
+   "head": "     574469095  2025-07-07  clip_04.mp4\n    5300000000  2026-05-17  dataset.tar.gz\n     740000000  2025-11-20  driver-setup.exe\n     310000000  2026-01-30  font-pack.zip\n        180000  2026-03-12  in"
+  },
+  {
+   "kind": "chat",
+   "t": 170.04,
+   "secs": 271.49,
+   "input": 684,
+   "cached": 230,
+   "output": 31,
+   "read_s": 34.44,
+   "write_s": 237.04,
+   "text": "",
+   "calls": [
+    {
+     "name": "list_dir",
+     "arguments": "{\"path\":\"/home/mina/Downloads\"}"
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "t": 441.53,
+   "name": "list_dir",
+   "args": "{\"path\":\"/home/mina/Downloads\"}",
+   "chars": 302,
+   "error": null,
+   "head": "     574469095  2025-07-07  clip_04.mp4\n    5300000000  2026-05-17  dataset.tar.gz\n     740000000  2025-11-20  driver-setup.exe\n     310000000  2026-01-30  font-pack.zip\n        180000  2026-03-12  in"
+  },
+  {
+   "kind": "chat",
+   "t": 441.53,
+   "secs": 108.33,
+   "input": 932,
+   "cached": 230,
+   "output": 30,
+   "read_s": 69.05,
+   "write_s": 39.27,
+   "text": "The oldest file in Downloads is `clip_04.mp4`, dated 2025-07-07.",
+   "calls": []
+  }
+ ]
+}
