@@ -1,0 +1,57 @@
+{
+ "question": "oldest-download",
+ "version": "v1",
+ "run": "v1-a",
+ "trace_id": "a7142ea7bc6b417bba011ab3d02a5eaa",
+ "correct": false,
+ "stop": "answered",
+ "answer": "The oldest file in Downloads is `ubuntu-24.04.iso`, dated 2025-02-11.",
+ "seconds": 22.9,
+ "model_calls": 2,
+ "tool_calls": 1,
+ "input": 1120,
+ "cached": 460,
+ "output": 63,
+ "read_s": 13.8,
+ "write_s": 9.0,
+ "log": [
+  {
+   "kind": "chat",
+   "t": 0.0,
+   "secs": 8.96,
+   "input": 436,
+   "cached": 230,
+   "output": 31,
+   "read_s": 3.94,
+   "write_s": 4.98,
+   "text": "",
+   "calls": [
+    {
+     "name": "list_dir",
+     "arguments": "{\"path\":\"/home/mina/Downloads\"}"
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "t": 8.96,
+   "name": "list_dir",
+   "args": "{\"path\":\"/home/mina/Downloads\"}",
+   "chars": 302,
+   "error": null,
+   "head": "     574469095  2025-07-07  clip_04.mp4\n    5300000000  2026-05-17  dataset.tar.gz\n     740000000  2025-11-20  driver-setup.exe\n     310000000  2026-01-30  font-pack.zip\n        180000  2026-03-12  in"
+  },
+  {
+   "kind": "chat",
+   "t": 8.96,
+   "secs": 13.94,
+   "input": 684,
+   "cached": 230,
+   "output": 32,
+   "read_s": 9.88,
+   "write_s": 4.04,
+   "text": "The oldest file in Downloads is `ubuntu-24.04.iso`, dated 2025-02-11.",
+   "calls": []
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "question": "photos-2025",
+ "version": "v1",
+ "run": "v1-a",
+ "trace_id": "9127a5cd03604280baea65cf82b111e8",
+ "correct": false,
+ "stop": "answered",
+ "answer": "There are 11 files in the Photos/2025 folder.",
+ "seconds": 23.7,
+ "model_calls": 2,
+ "tool_calls": 1,
+ "input": 1376,
+ "cached": 460,
+ "output": 55,
+ "read_s": 15.9,
+ "write_s": 7.7,
+ "log": [
+  {
+   "kind": "chat",
+   "t": 0.0,
+   "secs": 8.41,
+   "input": 440,
+   "cached": 230,
+   "output": 36,
+   "read_s": 4.14,
+   "write_s": 4.25,
+   "text": "",
+   "calls": [
+    {
+     "name": "list_dir",
+     "arguments": "{\"path\":\"/home/mina/Photos/2025\"}"
+    }
+   ]
+  },
+  {
+   "kind": "tool",
+   "t": 8.41,
+   "name": "list_dir",
+   "args": "{\"path\":\"/home/mina/Photos/2025\"}",
+   "chars": 601,
+   "error": null,
+   "head": "       5818932  2025-09-22  IMG_250001.jpg\n       3009397  2025-10-03  IMG_250002.jpg\n       5218166  2025-12-10  IMG_250003.jpg\n       2542740  2025-11-11  IMG_250004.jpg\n       3359544  2025-03-10  "
+  },
+  {
+   "kind": "chat",
+   "t": 8.41,
+   "secs": 15.27,
+   "input": 936,
+   "cached": 230,
+   "output": 19,
+   "read_s": 11.81,
+   "write_s": 3.45,
+   "text": "There are 11 files in the Photos/2025 folder.",
+   "calls": []
+  }
+ ]
+}
